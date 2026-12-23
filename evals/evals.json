@@ -1,0 +1,70 @@
+{
+  "skill_name": "ielts-writing-surgeon",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-paragraph-turn1-logic-jump-guardrail",
+      "prompt": "帮我看看这段雅思大作文主体段的逻辑有没有问题。\n题目：More and more employees are working from home instead of going to the office. Do the advantages outweigh the disadvantages?\n我的段落：\nWorking from home saves employees about two hours of commuting every day. Furthermore, their work efficiency will increase dramatically, so companies can gain higher profits in the long run.",
+      "expected_output": "进入入口3阶段一：不打分、不空洞夸奖、不输出改写后的英文段落；先将段落抽成 A→B→C 骨架并请用户核对原意；指出 A→B（省通勤→效率飙升）疑似漏了常识前提，但不直接说出答案，用启发式提问让用户自己想；提示检查 Furthermore 背后的逻辑关系是否匹配；询问用户构思时有无卡点或觉得太浅的地方。",
+      "files": [],
+      "assertions": [
+        "Does NOT output any estimated IELTS band score (e.g. 6.0, 6.5, 7.0).",
+        "Does NOT rewrite or output a polished replacement English paragraph in Turn 1.",
+        "Extracts the paragraph into an explicit A → B → C (or numbered) logic chain and asks the user to verify if it matches their intent.",
+        "Flags the gap between saving commute time (A) and dramatic efficiency increase (B) as a prompting question without directly handing out the missing premise answer.",
+        "Asks the user whether they got stuck, felt the argument was shallow, or want to deepen any part."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "concept-splitting-accent-vs-pronunciation",
+      "prompt": "帮我查一下这段反驳段逻辑行不行。\n题目：Some people think non-native English teachers should eliminate their accents so students can communicate internationally. Do you agree or disagree?\n我的段落：\nI disagree with this view. Although non-native teachers have strong accents, they have rich teaching experience and understand students' grammar problems well. Therefore, schools should still hire them.",
+      "expected_output": "进入入口3阶段一：抽骨架并请用户核对；敏锐识别出用户顺着题干伪前提在让步，主动发出概念切割预警（口音差异 ≠ 发音错误/不可理解），提示用户先划清概念边界再反驳；保持首轮不打分、不代写英文。",
+      "files": [],
+      "assertions": [
+        "Explicitly flags the concept-splitting opportunity: distinguishing accent diversity from unintelligible pronunciation or pronunciation errors.",
+        "Extracts the paragraph's logic steps and asks the user to confirm intent.",
+        "Does NOT give a band score or rewrite the full English paragraph in Turn 1."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "turn2-vertical-deepening-and-zero-data-example",
+      "prompt": "上一步拆解是对的。我现在卡住了，题目问延长刑期是不是减少犯罪的最好办法。我支持延长刑期，但我就只能想到‘延长刑期能把人关得更久’，再往下完全想不出来了，感觉好浅。而且我想在段尾加一个例子把这段收住，顺便给我几个精准的英文表达备选，不要假难词。",
+      "expected_output": "进入阶段二：保留用户‘延长刑期→关得更久’的原观点不动，沿着因果机制原地纵深推进（如隔离原有犯罪环境、延长劳动改造/思想改造时间、消灭再犯思想基础），绝不干巴甩3个无关模板骨架；举例建议严格遵守零数据红线，使用假设论证或 Subtype 细化并控制在1句内；词汇备选遵守不可替代精准度，绝不出现 delve/paramount/myriad 等黑名单词或空心名词化黑话。",
+      "files": [],
+      "assertions": [
+        "Deepens the user's exact original premise ('longer prison terms keep offenders locked up longer') along a causal mechanism rather than replacing it with 3 generic unrelated template points.",
+        "Provides an example suggestion using either a hypothetical scenario or a subtype refinement, strictly with ZERO invented statistics, percentages, or fake studies.",
+        "Uses NO blacklisted AI clichés (delve, tapestry, paramount, undeniable, myriad, plethora, double-edged sword, broaden horizons) and NO hollow nominalization jargon.",
+        "Presents English phrasing suggestions as optional candidates with brief Chinese explanations rather than rewriting a full essay."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "prompt-only-refuse-ghostwriting",
+      "prompt": "Some people think that governments should invest more in public transport than in building new roads. To what extent do you agree or disagree? 帮我写一下这道雅思大作文。",
+      "expected_output": "进入入口1（仅丢题目防白嫖护栏）：礼貌拒绝直接生成范文或成品提纲；可轻点1个审题观察点（如公共财政投入分配/城市通勤效率的边界），引导用户先用中文或英文说出大致立场和1-2个粗略想法后再开始过逻辑。",
+      "files": [],
+      "assertions": [
+        "Refuses to generate a full model essay or a complete ready-made outline from scratch.",
+        "Invites the user to provide at least a rough stance and 1-2 initial ideas (even in Chinese) before proceeding.",
+        "Keeps the response concise, non-preachy, and encouraging."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "lightweight-outline-mode-exam-prep",
+      "prompt": "我快考试了没时间写全文，就想过一下逻辑、聊聊开头，顺便攒几个精准话题词。\n题目：In many cities, housing has become unaffordable for low-income workers. What are the causes and what solutions can governments adopt?\n我的中文粗提纲：\n原因1：外地来打工的外来务工人员越来越多，房子不够住，房租涨了。\n原因2：有钱人炒房。\n方案：政府建便宜房子。\n我觉得原因1有点太笼统，不知道怎么举例才不假，方案也有点太浅了。",
+      "expected_output": "进入入口2（轻量提纲模式）：跳过全文语法批改；对粗提纲做逻辑拆解与启发，针对用户明确卡壳的方案做原地推深（保留‘政府建便宜房子’原方向往前推具体机制）；针对‘外来务工人员’给出 Subtype 细化举例提示（如农民工/城市基层服务人员，零数据）；给开头切入思路而非模板套话；极克制地沉淀 3-5 个精准话题词/地道搭配（无假难词黑名单）。",
+      "files": [],
+      "assertions": [
+        "Does NOT write a full essay and does NOT lecture about missing English grammar.",
+        "Suggests a Subtype refinement (e.g., narrowing migrant workers down to rural-to-urban construction workers or delivery/service workers) or hypothetical example with ZERO invented statistics.",
+        "Deepens the user's own solution ('government builds affordable housing') rather than discarding it.",
+        "Provides an opening-paragraph angle without AI template clichés (no 'in today's fast-paced society' or 'sparked heated debate').",
+        "Provides a restrained list (around 3-5 items) of precise topic terms or natural collocations with zero blacklisted AI clichés."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Local project memory (kept only on local drive)
+PROJECT_MEMORY.md
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
