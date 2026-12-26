@@ -91,3 +91,11 @@ git clone https://github.com/Chuxingxing701/ielts-writing-surgeon.git ~/.agents/
 - [x] Phase 2：`SKILL.md`、三套 `references/` 参考库与 `evals.json` 测试集编写
 - [x] Phase 3：跨风格实测与迭代调优（含反机械找茬护栏与选例精度双路径）
 - [x] Phase 4：GitHub 公开发布与社区病例扩充
+
+---
+
+## Free Web Tool & Ready-to-Use Band 8.0 Starter Kit
+
+- **Free Online Anti-AI Slop Detector (Zero Sign-up, 100% Client-Side)**: Paste your IELTS Task 2 paragraph to red-pen 25+ examiner-trigger AI clichés & fake stats in 0.1s and copy a 1-click Stage-1 Logic Surgery prompt → **[Launch Free Detector (logicsurgeon.xyz)](https://logicsurgeon.xyz/detector.html)**
+- **Exam-Ready Band 8.0 Starter Kit (Zero Coding / 2-Min Setup)**: Don't want to configure Agent Skills or assemble raw Markdown? Get the complete **Band 8.0 IELTS Writing Surgeon Starter Kit** (`1-Click Setup Pack` for ChatGPT Custom GPT / Claude Projects / Gemini Gems / Free DeepSeek + `7-Page Visual Band 8.0 Playbook PDF` + `1-Page Printable 60-Second Pre-Exam Checklist` + all 3 pre-packaged Knowledge Files) → **[Get the Starter Kit on LogicSurgeon Studio ($19.90, launch code `BAND8` takes $3 off)](https://www.creem.io/product/prod_70LSa9IyplS6rWWl6kpRXo?discount_code=BAND8)**
+
